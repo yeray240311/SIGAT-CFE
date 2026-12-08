@@ -9,13 +9,18 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "cors": "latest",
-    "express": "latest"
+    "dotenv": "^18.0.10",
+    "express": "latest",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/cors": "latest",
     "@types/express": "latest",
     "@types/node": "latest",
+    "prisma": "^7.10.1",
     "tsx": "latest",
     "typescript": "latest"
   }
