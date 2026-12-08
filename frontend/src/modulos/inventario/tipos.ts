@@ -1,60 +1,69 @@
-export const TIPOS_ACTIVO = [
-  'Computadora de escritorio',
-  'Equipo portátil',
-  'Impresora',
-  'Switch',
-  'UPS',
-  'Monitor',
-] as const;
+export type EstadoOperativo = 'Disponible' | 'Asignado' | 'En mantenimiento' | 'En reparación';
 
-export const ESTADOS_OPERATIVOS = ['Operativo', 'En mantenimiento', 'Dañado', 'Fuera de servicio'] as const;
+export type SituacionAdministrativa = 'Activo' | 'Baja' | 'Extraviado';
 
-export const SITUACIONES_ADMINISTRATIVAS = ['Asignado', 'Disponible', 'En resguardo', 'En baja'] as const;
+export const ESTADOS_OPERATIVOS: EstadoOperativo[] = ['Disponible', 'Asignado', 'En mantenimiento', 'En reparación'];
 
-export const UBICACIONES = [
-  'Oficina de TIC',
-  'Almacén general',
-  'Atención a clientes',
-  'Administración',
-  'Sala de servidores',
-  'Subestación Campeche',
-] as const;
+export const SITUACIONES_ADMINISTRATIVAS: SituacionAdministrativa[] = ['Activo', 'Baja', 'Extraviado'];
 
-export type TipoActivo = (typeof TIPOS_ACTIVO)[number];
-export type EstadoOperativo = (typeof ESTADOS_OPERATIVOS)[number];
-export type SituacionAdministrativa = (typeof SITUACIONES_ADMINISTRATIVAS)[number];
-export type Ubicacion = (typeof UBICACIONES)[number];
+export const TIPOS_ACTIVO_SUGERIDOS = ['Laptop', 'Computadora de escritorio', 'Impresora', 'Switch', 'UPS', 'Monitor'];
 
+/** Los nombres deben coincidir con la respuesta que entregará el backend. */
 export interface Activo {
-  id: string;
+  id: number;
   numeroInventario: string;
-  tipo: TipoActivo;
+  numeroSerie: string;
+  tipoActivo: string;
   marca: string;
   modelo: string;
-  numeroSerie: string;
-  responsable: string;
-  ubicacion: Ubicacion;
+  numeroActivoInstitucional: string | null;
+  area: string;
+  ubicacion: string;
+  usuarioResponsable: string;
+  fechaAdquisicion: string;
+  proveedor: string;
+  costo: number;
+  garantia: string;
   estadoOperativo: EstadoOperativo;
   situacionAdministrativa: SituacionAdministrativa;
+  observaciones: string;
+  fechaCreacion: string;
+  fechaActualizacion: string;
 }
 
-export type NuevoActivo = Omit<Activo, 'id'>;
+export type NuevoActivo = Omit<Activo, 'id' | 'fechaCreacion' | 'fechaActualizacion'>;
+
+export interface MovimientoActivo {
+  id: number;
+  fecha: string;
+  tipo: string;
+  descripcion: string;
+  responsable: string;
+}
+
+export interface ServicioActivo {
+  id: number;
+  folio: string;
+  fecha: string;
+  tipo: string;
+  descripcion: string;
+  estado: 'Pendiente' | 'En proceso' | 'Finalizado';
+}
 
 export interface FiltrosInventario {
-  busqueda: string;
-  tipo: string;
+  texto: string;
+  tipoActivo: string;
   estadoOperativo: string;
   situacionAdministrativa: string;
   ubicacion: string;
 }
 
 export const FILTROS_VACIOS: FiltrosInventario = {
-  busqueda: '',
-  tipo: '',
+  texto: '',
+  tipoActivo: '',
   estadoOperativo: '',
   situacionAdministrativa: '',
   ubicacion: '',
 };
 
-/** Estado de una consulta asíncrona; se usará igual cuando exista el backend. */
 export type EstadoCarga = 'cargando' | 'listo' | 'error';

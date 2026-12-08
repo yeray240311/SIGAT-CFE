@@ -1,6 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import Layout from './componentes/Layout';
-import { navegacion } from './componentes/navegacion';
+import BarraNavegacion, { navegacion } from './componentes/BarraNavegacion';
 import PanelPrincipal from './paginas/PanelPrincipal';
 import InventarioActivos from './paginas/InventarioActivos';
 import DetalleActivo from './paginas/DetalleActivo';
@@ -10,15 +9,13 @@ import ModuloPendiente from './paginas/ModuloPendiente';
 function Aplicacion() {
   return (
     <Routes>
-      <Route element={<Layout />}>
+      <Route element={<BarraNavegacion />}>
         <Route path="/" element={<PanelPrincipal />} />
 
-        {/* Inventario de activos */}
         <Route path="/inventario" element={<InventarioActivos />} />
         <Route path="/inventario/nuevo" element={<RegistrarActivo />} />
         <Route path="/inventario/:id" element={<DetalleActivo />} />
 
-        {/* Módulos pendientes */}
         {navegacion
           .filter(({ ruta }) => ruta !== '/' && ruta !== '/inventario')
           .map(({ etiqueta, ruta }) => (

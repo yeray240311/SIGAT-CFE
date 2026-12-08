@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Wrench } from 'lucide-react';
+import TarjetaEstado from '../componentes/TarjetaEstado';
 
 export default function PanelPrincipal() {
   const metricas = [
@@ -26,11 +27,7 @@ export default function PanelPrincipal() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
         {metricas.map(([etiqueta, valor, ayuda]) => (
-          <article key={etiqueta} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-sm text-slate-500">{etiqueta}</p>
-            <p className="mt-3 text-3xl font-bold text-slate-900">{valor}</p>
-            <p className="mt-2 text-xs text-slate-500">{ayuda}</p>
-          </article>
+          <TarjetaEstado key={etiqueta} etiqueta={etiqueta} valor={valor} ayuda={ayuda} />
         ))}
       </div>
 

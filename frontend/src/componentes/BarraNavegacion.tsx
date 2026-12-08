@@ -1,8 +1,17 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import { Bell, ShieldCheck } from 'lucide-react';
-import { navegacion } from './navegacion';
+import { BarChart3, Bell, Boxes, FileText, LayoutDashboard, Settings, ShieldCheck, Users, Wrench } from 'lucide-react';
 
-export default function Layout() {
+export const navegacion = [
+  { etiqueta: 'Panel principal', ruta: '/', icono: LayoutDashboard },
+  { etiqueta: 'Inventario de activos', ruta: '/inventario', icono: Boxes },
+  { etiqueta: 'Servicios técnicos', ruta: '/servicios', icono: Wrench },
+  { etiqueta: 'Documentos', ruta: '/documentos', icono: FileText },
+  { etiqueta: 'Reportes', ruta: '/reportes', icono: BarChart3 },
+  { etiqueta: 'Usuarios y roles', ruta: '/usuarios', icono: Users },
+  { etiqueta: 'Configuración', ruta: '/configuracion', icono: Settings },
+];
+
+export default function BarraNavegacion() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
       <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col bg-[#003b5c] text-white lg:flex">

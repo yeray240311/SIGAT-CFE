@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { registrarActivo } from '../modulos/inventario/datos';
+import { registrarActivo } from '../modulos/inventario/serviciosInventario';
 import type { NuevoActivo } from '../modulos/inventario/tipos';
-import FormularioActivo from '../componentes/FormularioActivo';
+import FormularioActivo from '../modulos/inventario/componentes/FormularioActivo';
 import { ErrorValidacion } from '../componentes/EstadosVisuales';
 
 export default function RegistrarActivo() {

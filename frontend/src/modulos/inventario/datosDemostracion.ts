@@ -1,0 +1,25 @@
+import type { Activo, MovimientoActivo, ServicioActivo } from './tipos';
+
+const base = { proveedor: 'Proveedor demo', fechaActualizacion: '2026-01-15T10:00:00.000Z' };
+
+export const activosDemostracion: Activo[] = [
+  { ...base, id: 1, numeroInventario: 'DEMO-INV-0001', numeroSerie: 'SN-DEMO-0001', tipoActivo: 'Laptop', marca: 'Dell', modelo: 'Latitude 5440', numeroActivoInstitucional: 'ACT-DEMO-0001', area: 'Oficina de TIC', ubicacion: 'Edificio principal', usuarioResponsable: 'Usuario de demostración', fechaAdquisicion: '2026-01-15', costo: 23400, garantia: '36 meses', estadoOperativo: 'Asignado', situacionAdministrativa: 'Activo', observaciones: 'Equipo de demostración', fechaCreacion: '2026-01-15T10:00:00.000Z' },
+  { ...base, id: 2, numeroInventario: 'DEMO-INV-0002', numeroSerie: 'SN-DEMO-0002', tipoActivo: 'Impresora', marca: 'HP', modelo: 'LaserJet Pro M404', numeroActivoInstitucional: 'ACT-DEMO-0002', area: 'Administración', ubicacion: 'Edificio principal', usuarioResponsable: 'Luis Canul', fechaAdquisicion: '2025-11-03', costo: 8900, garantia: '12 meses', estadoOperativo: 'En reparación', situacionAdministrativa: 'Activo', observaciones: 'Atasco recurrente de papel', fechaCreacion: '2025-11-03T09:30:00.000Z' },
+  { ...base, id: 3, numeroInventario: 'DEMO-INV-0003', numeroSerie: 'SN-DEMO-0003', tipoActivo: 'Switch', marca: 'Cisco', modelo: 'Catalyst 2960', numeroActivoInstitucional: null, area: 'Oficina de TIC', ubicacion: 'Sala de servidores', usuarioResponsable: 'María Hernández', fechaAdquisicion: '2024-06-20', costo: 31500, garantia: '60 meses', estadoOperativo: 'Asignado', situacionAdministrativa: 'Activo', observaciones: 'Switch principal del piso 1', fechaCreacion: '2024-06-20T12:00:00.000Z' },
+  { ...base, id: 4, numeroInventario: 'DEMO-INV-0004', numeroSerie: 'SN-DEMO-0004', tipoActivo: 'Computadora de escritorio', marca: 'Lenovo', modelo: 'ThinkCentre M70s', numeroActivoInstitucional: 'ACT-DEMO-0004', area: 'Almacén', ubicacion: 'Almacén general', usuarioResponsable: 'Sin asignar', fechaAdquisicion: '2026-02-10', costo: 17800, garantia: '36 meses', estadoOperativo: 'Disponible', situacionAdministrativa: 'Activo', observaciones: 'Nuevo, sin desempacar', fechaCreacion: '2026-02-10T08:15:00.000Z' },
+  { ...base, id: 5, numeroInventario: 'DEMO-INV-0005', numeroSerie: 'SN-DEMO-0005', tipoActivo: 'UPS', marca: 'APC', modelo: 'Smart-UPS 1500', numeroActivoInstitucional: 'ACT-DEMO-0005', area: 'Atención a clientes', ubicacion: 'Agencia Campeche', usuarioResponsable: 'Carlos Pech', fechaAdquisicion: '2023-09-12', costo: 12600, garantia: '24 meses', estadoOperativo: 'En mantenimiento', situacionAdministrativa: 'Activo', observaciones: 'Cambio de batería programado', fechaCreacion: '2023-09-12T11:00:00.000Z' },
+  { ...base, id: 6, numeroInventario: 'DEMO-INV-0006', numeroSerie: 'SN-DEMO-0006', tipoActivo: 'Monitor', marca: 'Dell', modelo: 'P2422H', numeroActivoInstitucional: 'ACT-DEMO-0006', area: 'Administración', ubicacion: 'Edificio principal', usuarioResponsable: 'Ana Dzul', fechaAdquisicion: '2025-03-18', costo: 3900, garantia: '36 meses', estadoOperativo: 'Asignado', situacionAdministrativa: 'Activo', observaciones: '', fechaCreacion: '2025-03-18T10:20:00.000Z' },
+  { ...base, id: 7, numeroInventario: 'DEMO-INV-0007', numeroSerie: 'SN-DEMO-0007', tipoActivo: 'Laptop', marca: 'HP', modelo: 'ProBook 450 G9', numeroActivoInstitucional: 'ACT-DEMO-0007', area: 'Oficina de TIC', ubicacion: 'Almacén general', usuarioResponsable: 'Sin asignar', fechaAdquisicion: '2022-05-30', costo: 19800, garantia: 'Vencida', estadoOperativo: 'Disponible', situacionAdministrativa: 'Baja', observaciones: 'Baja por obsolescencia', fechaCreacion: '2022-05-30T09:00:00.000Z' },
+  { ...base, id: 8, numeroInventario: 'DEMO-INV-0008', numeroSerie: 'SN-DEMO-0008', tipoActivo: 'Laptop', marca: 'Lenovo', modelo: 'ThinkPad T14', numeroActivoInstitucional: null, area: 'Subestación', ubicacion: 'Subestación Campeche', usuarioResponsable: 'Jorge May', fechaAdquisicion: '2025-08-01', costo: 26700, garantia: '36 meses', estadoOperativo: 'Asignado', situacionAdministrativa: 'Extraviado', observaciones: 'Reportado como extraviado en campo', fechaCreacion: '2025-08-01T13:45:00.000Z' },
+];
+
+export const movimientosDemostracion: MovimientoActivo[] = [
+  { id: 1, fecha: '2026-01-15', tipo: 'Alta', descripcion: 'Registro inicial del activo en el inventario', responsable: 'Oficina de TIC' },
+  { id: 2, fecha: '2026-01-20', tipo: 'Asignación', descripcion: 'Asignado al usuario responsable', responsable: 'Oficina de TIC' },
+  { id: 3, fecha: '2026-06-02', tipo: 'Cambio de ubicación', descripcion: 'Reubicado dentro del edificio principal', responsable: 'Oficina de TIC' },
+];
+
+export const serviciosDemostracion: ServicioActivo[] = [
+  { id: 1, folio: 'SRV-DEMO-0001', fecha: '2026-03-12', tipo: 'Mantenimiento preventivo', descripcion: 'Limpieza interna y actualización del sistema', estado: 'Finalizado' },
+  { id: 2, folio: 'SRV-DEMO-0002', fecha: '2026-09-05', tipo: 'Revisión técnica', descripcion: 'Diagnóstico por lentitud general', estado: 'En proceso' },
+];
