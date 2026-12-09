@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ErrorValidacion } from '../../../componentes/EstadosVisuales';
 import { ESTADOS_OPERATIVOS, SITUACIONES_ADMINISTRATIVAS, TIPOS_ACTIVO_SUGERIDOS, type EstadoOperativo, type NuevoActivo, type SituacionAdministrativa } from '../tipos';
-import { existeNumeroInventario } from '../serviciosInventario';
+import { buscarDuplicados } from '../serviciosInventario';
 
 interface Valores {
   numeroInventario: string;
@@ -74,8 +74,12 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
   async function validar(): Promise<Errores> {
     const e: Errores = {};
     if (!v.numeroInventario.trim()) e.numeroInventario = 'El número de inventario es obligatorio.';
-    else if (await existeNumeroInventario(v.numeroInventario)) e.numeroInventario = 'Ya existe un activo con este número de inventario.';
     if (!v.numeroSerie.trim()) e.numeroSerie = 'El número de serie es obligatorio.';
+    if (v.numeroInventario.trim() && v.numeroSerie.trim()) {
+      const duplicados = await buscarDuplicados(v.numeroInventario, v.numeroSerie);
+      if (duplicados.numeroInventario) e.numeroInventario = 'Ya existe un activo con este número de inventario.';
+      if (duplicados.numeroSerie) e.numeroSerie = 'Ya existe un activo con este número de serie.';
+    }
     if (!v.tipoActivo.trim()) e.tipoActivo = 'Selecciona el tipo de activo.';
     if (!v.marca.trim()) e.marca = 'La marca es obligatoria.';
     if (!v.modelo.trim()) e.modelo = 'El modelo es obligatorio.';
@@ -102,14 +106,14 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
       numeroActivoInstitucional: v.numeroActivoInstitucional.trim() || null,
       area: v.area.trim(),
       ubicacion: v.ubicacion.trim(),
-      usuarioResponsable: v.usuarioResponsable.trim() || 'Sin asignar',
-      fechaAdquisicion: v.fechaAdquisicion,
-      proveedor: v.proveedor.trim(),
-      costo: v.costo.trim() ? Number(v.costo) : 0,
-      garantia: v.garantia.trim(),
+      usuarioResponsable: v.usuarioResponsable.trim() || null,
+      fechaAdquisicion: v.fechaAdquisicion || null,
+      proveedor: v.proveedor.trim() || null,
+      costo: v.costo.trim() ? Number(v.costo) : null,
+      garantia: v.garantia.trim() || null,
       estadoOperativo: v.estadoOperativo,
       situacionAdministrativa: v.situacionAdministrativa,
-      observaciones: v.observaciones.trim(),
+      observaciones: v.observaciones.trim() || null,
     });
   }
 

@@ -19,14 +19,14 @@ export interface Activo {
   numeroActivoInstitucional: string | null;
   area: string;
   ubicacion: string;
-  usuarioResponsable: string;
-  fechaAdquisicion: string;
-  proveedor: string;
-  costo: number;
-  garantia: string;
+  usuarioResponsable: string | null;
+  fechaAdquisicion: string | null;
+  proveedor: string | null;
+  costo: number | null;
+  garantia: string | null;
   estadoOperativo: EstadoOperativo;
   situacionAdministrativa: SituacionAdministrativa;
-  observaciones: string;
+  observaciones: string | null;
   fechaCreacion: string;
   fechaActualizacion: string;
 }
