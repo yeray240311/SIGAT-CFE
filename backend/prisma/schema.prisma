@@ -1,0 +1,35 @@
+// Configuración del cliente de Prisma
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+}
+
+// Conexión con PostgreSQL
+datasource db {
+  provider = "postgresql"
+}
+
+// Modelo de activos tecnológicos
+model Activo {
+  id                        Int       @id @default(autoincrement())
+  numeroInventario          String    @unique @map("numero_inventario")
+  numeroSerie               String    @unique @map("numero_serie")
+  tipoActivo                String    @map("tipo_activo")
+  marca                     String
+  modelo                    String
+  numeroActivoInstitucional String?   @map("numero_activo_institucional")
+  area                      String
+  ubicacion                 String
+  usuarioResponsable        String?   @map("usuario_responsable")
+  fechaAdquisicion          DateTime? @map("fecha_adquisicion")
+  proveedor                 String?
+  costo                     Decimal?  @db.Decimal(12, 2)
+  garantia                  String?
+  estadoOperativo           String    @map("estado_operativo")
+  situacionAdministrativa   String    @map("situacion_administrativa")
+  observaciones             String?
+  fechaCreacion             DateTime  @default(now()) @map("fecha_creacion")
+  fechaActualizacion        DateTime  @updatedAt @map("fecha_actualizacion")
+
+  @@map("activos")
+}
