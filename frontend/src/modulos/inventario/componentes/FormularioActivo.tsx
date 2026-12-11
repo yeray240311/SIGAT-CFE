@@ -13,10 +13,6 @@ interface Valores {
   area: string;
   ubicacion: string;
   usuarioResponsable: string;
-  fechaAdquisicion: string;
-  proveedor: string;
-  costo: string;
-  garantia: string;
   estadoOperativo: EstadoOperativo;
   situacionAdministrativa: SituacionAdministrativa;
   observaciones: string;
@@ -26,8 +22,7 @@ type Errores = Partial<Record<keyof Valores, string>>;
 
 const inicial: Valores = {
   numeroInventario: '', numeroSerie: '', tipoActivo: TIPOS_ACTIVO_SUGERIDOS[0], marca: '', modelo: '',
-  numeroActivoInstitucional: '', area: '', ubicacion: '', usuarioResponsable: '', fechaAdquisicion: '',
-  proveedor: '', costo: '', garantia: '', estadoOperativo: 'Disponible', situacionAdministrativa: 'Activo', observaciones: '',
+  numeroActivoInstitucional: '', area: '', ubicacion: '', usuarioResponsable: '', estadoOperativo: 'Disponible', situacionAdministrativa: 'Activo', observaciones: '',
 };
 
 const claseControl = (error?: string) =>
@@ -86,8 +81,6 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
     if (!v.area.trim()) e.area = 'El área es obligatoria.';
     if (!v.ubicacion.trim()) e.ubicacion = 'La ubicación es obligatoria.';
     if (v.estadoOperativo === 'Asignado' && !v.usuarioResponsable.trim()) e.usuarioResponsable = 'Indica el responsable cuando el activo está asignado.';
-    if (v.costo.trim() && (Number.isNaN(Number(v.costo)) || Number(v.costo) < 0)) e.costo = 'Escribe un costo válido (número mayor o igual a 0).';
-    if (v.fechaAdquisicion && v.fechaAdquisicion > new Date().toISOString().slice(0, 10)) e.fechaAdquisicion = 'La fecha de adquisición no puede ser futura.';
     return e;
   }
 
@@ -107,10 +100,10 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
       area: v.area.trim(),
       ubicacion: v.ubicacion.trim(),
       usuarioResponsable: v.usuarioResponsable.trim() || null,
-      fechaAdquisicion: v.fechaAdquisicion || null,
-      proveedor: v.proveedor.trim() || null,
-      costo: v.costo.trim() ? Number(v.costo) : null,
-      garantia: v.garantia.trim() || null,
+      fechaAdquisicion: null,
+      proveedor: null,
+      costo: null,
+      garantia: null,
       estadoOperativo: v.estadoOperativo,
       situacionAdministrativa: v.situacionAdministrativa,
       observaciones: v.observaciones.trim() || null,
@@ -140,13 +133,9 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
         <Campo etiqueta="Usuario responsable" error={errores.usuarioResponsable}><input {...texto('usuarioResponsable')} /></Campo>
       </Seccion>
 
-      <Seccion titulo="Datos administrativos">
-        <Campo etiqueta="Fecha de adquisición" error={errores.fechaAdquisicion}><input type="date" {...texto('fechaAdquisicion')} /></Campo>
-        <Campo etiqueta="Proveedor" error={errores.proveedor}><input {...texto('proveedor')} /></Campo>
-        <Campo etiqueta="Costo (MXN)" error={errores.costo}><input inputMode="decimal" {...texto('costo')} placeholder="0.00" /></Campo>
-        <Campo etiqueta="Garantía" error={errores.garantia}><input {...texto('garantia')} placeholder="36 meses" /></Campo>
-        <Campo etiqueta="Estado operativo"><select {...texto('estadoOperativo')}>{ESTADOS_OPERATIVOS.map((s) => <option key={s}>{s}</option>)}</select></Campo>
-        <Campo etiqueta="Situación administrativa"><select {...texto('situacionAdministrativa')}>{SITUACIONES_ADMINISTRATIVAS.map((s) => <option key={s}>{s}</option>)}</select></Campo>
+      <Seccion titulo="Estado del activo">
+        <Campo etiqueta="Estado operativo"><select {...texto('estadoOperativo')}>{ESTADOS_OPERATIVOS.map((e) => <option key={e}>{e}</option>)}</select></Campo>
+        <Campo etiqueta="Situación administrativa"><select {...texto('situacionAdministrativa')}>{SITUACIONES_ADMINISTRATIVAS.map((e) => <option key={e}>{e}</option>)}</select></Campo>
         <Campo etiqueta="Observaciones" ancho><textarea rows={3} {...texto('observaciones')} /></Campo>
       </Seccion>
 
