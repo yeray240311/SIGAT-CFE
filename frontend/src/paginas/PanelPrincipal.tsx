@@ -20,7 +20,7 @@ export default function PanelPrincipal() {
           <p className="mt-2 text-slate-500">Resumen operativo del inventario de la Oficina de TIC.</p>
         </div>
         <div className="flex gap-3">
-          <Link to="/servicios" className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Registrar servicio</Link>
+          <Link to="/servicios/nuevo" className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">Registrar servicio</Link>
           <Link to="/inventario/nuevo" className="rounded-lg bg-[#003b5c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#00547e]">+ Registrar activo</Link>
         </div>
       </div>
