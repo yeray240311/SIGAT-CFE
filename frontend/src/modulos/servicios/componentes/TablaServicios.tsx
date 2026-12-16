@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { MoreVertical } from 'lucide-react';
 import Tabla, { type ColumnaTabla } from '../../../componentes/Tabla';
 import type { ServicioTecnico } from '../tipos';
@@ -17,7 +18,7 @@ const formatoFecha = (iso: string) => iso.split('-').reverse().join('/');
 
 export default function TablaServicios({ servicios, onAccion }: Props) {
   const columnas: ColumnaTabla<ServicioTecnico>[] = [
-    { encabezado: 'Folio', render: (s) => <span className="font-semibold text-[#003b5c]">{s.folio}</span> },
+    { encabezado: 'Folio', render: (s) => <Link to={`/servicios/${s.id}`} className="font-semibold text-[#003b5c] hover:underline">{s.folio}</Link> },
     {
       encabezado: 'Activo relacionado',
       render: (s) => (

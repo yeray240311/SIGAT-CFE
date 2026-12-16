@@ -6,6 +6,7 @@ import DetalleActivo from './paginas/DetalleActivo';
 import RegistrarActivo from './paginas/RegistrarActivo';
 import ServiciosTecnicos from './paginas/ServiciosTecnicos';
 import RegistrarServicio from './paginas/RegistrarServicio';
+import DetalleServicio from './paginas/DetalleServicio';
 import ModuloPendiente from './paginas/ModuloPendiente';
 
 function Aplicacion() {
@@ -21,6 +22,7 @@ function Aplicacion() {
         {/* Servicios técnicos */}
         <Route path="/servicios" element={<ServiciosTecnicos />} />
         <Route path="/servicios/nuevo" element={<RegistrarServicio />} />
+        <Route path="/servicios/:id" element={<DetalleServicio />} />
 
         {navegacion
           .filter(({ ruta }) => !['/', '/inventario', '/servicios'].includes(ruta))

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import { obtenerServiciosTecnicos } from '../modulos/servicios/serviciosTecnicos';
 import { FILTROS_SERVICIOS_VACIOS, type FiltrosServicios as Filtros, type ServicioTecnico } from '../modulos/servicios/tipos';
@@ -11,6 +11,7 @@ import { Cargando, ErrorAlCargar, RegistroExitoso, SinRegistros } from '../compo
 const normalizar = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
 export default function ServiciosTecnicos() {
+  const navegar = useNavigate();
   const registrado = (useLocation().state as { registrado?: string } | null)?.registrado;
   const [servicios, setServicios] = useState<ServicioTecnico[]>([]);
   const [estado, setEstado] = useState<EstadoCarga>('cargando');
@@ -51,10 +52,7 @@ export default function ServiciosTecnicos() {
           <h1 className="text-3xl font-bold tracking-tight">Servicios técnicos</h1>
           <p className="mt-2 text-slate-500">Mantenimientos, revisiones y reparaciones de los activos tecnológicos.</p>
         </div>
-        <Link
-          to="/servicios/nuevo"
-          className="inline-flex items-center gap-2 rounded-lg bg-[#003b5c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#00547e]"
-        >
+        <Link to="/servicios/nuevo" className="inline-flex items-center gap-2 rounded-lg bg-[#003b5c] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#00547e]">
           <Plus size={16} /> Registrar servicio
         </Link>
       </div>
@@ -65,7 +63,7 @@ export default function ServiciosTecnicos() {
       {estado === 'cargando' && <div className={caja}><Cargando texto="Cargando servicios técnicos…" /></div>}
       {estado === 'error' && <div className={caja}><ErrorAlCargar mensaje={error} onReintentar={cargar} /></div>}
       {estado === 'listo' && servicios.length === 0 && (
-        <div className={caja}><SinRegistros titulo="Aún no hay servicios registrados" descripcion="Cuando se registre un servicio técnico aparecerá en esta lista." accion={<Link to="/servicios/nuevo" className="rounded-lg bg-[#003b5c] px-4 py-2 text-sm font-semibold text-white">Registrar servicio</Link>} /></div>
+        <div className={caja}><SinRegistros titulo="Aún no hay servicios registrados" descripcion="Cuando se registre un servicio técnico aparecerá en esta lista." /></div>
       )}
 
       {estado === 'listo' && servicios.length > 0 && (
@@ -74,7 +72,7 @@ export default function ServiciosTecnicos() {
           {filtrados.length === 0 ? (
             <div className={caja}><SinRegistros titulo="Sin resultados" descripcion="Ningún servicio coincide con la búsqueda o los filtros aplicados." accion={<button onClick={() => setFiltros(FILTROS_SERVICIOS_VACIOS)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">Limpiar filtros</button>} /></div>
           ) : (
-            <TablaServicios servicios={filtrados} onAccion={(accion: AccionServicio, s) => mostrarAviso(`La acción «${accion}» para ${s.folio} todavía no está disponible.`)} />
+            <TablaServicios servicios={filtrados} onAccion={(accion: AccionServicio, s) => (accion === 'Ver detalle' ? navegar(`/servicios/${s.id}`) : mostrarAviso(`La acción «${accion}» para ${s.folio} todavía no está disponible.`))} />
           )}
         </>
       )}

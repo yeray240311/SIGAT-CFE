@@ -20,6 +20,6 @@ export function EstadoServicioBadge({ valor }: { valor: EstadoServicio }) {
   return <span className={`${base} ${colorEstado[valor] ?? neutro}`}>{valor}</span>;
 }
 
-export function PrioridadBadge({ valor }: { valor: PrioridadServicio }) {
-  return <span className={`${base} ${colorPrioridad[valor] ?? neutro}`}>{valor}</span>;
+export function PrioridadBadge({ valor, conPrefijo = false }: { valor: PrioridadServicio; conPrefijo?: boolean }) {
+  return <span className={`${base} ${colorPrioridad[valor] ?? neutro}`}>{conPrefijo ? `Prioridad ${valor}` : valor}</span>;
 }
