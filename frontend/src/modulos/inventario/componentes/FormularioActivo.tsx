@@ -1,3 +1,4 @@
+import { UBICACIONES } from '../ubicaciones';
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { ErrorValidacion } from '../../../componentes/EstadosVisuales';
 import { ESTADOS_OPERATIVOS, SITUACIONES_ADMINISTRATIVAS, TIPOS_ACTIVO_SUGERIDOS, type EstadoOperativo, type NuevoActivo, type SituacionAdministrativa } from '../tipos';
@@ -129,7 +130,7 @@ export default function FormularioActivo({ guardando, onGuardar, onCancelar }: P
 
       <Seccion titulo="Responsable y ubicación">
         <Campo etiqueta="Área *" error={errores.area}><input {...texto('area')} placeholder="Oficina de TIC" /></Campo>
-        <Campo etiqueta="Ubicación *" error={errores.ubicacion}><input {...texto('ubicacion')} placeholder="Edificio principal" /></Campo>
+        <Campo etiqueta="Ubicación *" error={errores.ubicacion}><select {...texto('ubicacion')}><option value="">Selecciona una ubicación</option>{UBICACIONES.map((u) => <option key={u}>{u}</option>)}</select></Campo>
         <Campo etiqueta="Usuario responsable" error={errores.usuarioResponsable}><input {...texto('usuarioResponsable')} /></Campo>
       </Seccion>
 
