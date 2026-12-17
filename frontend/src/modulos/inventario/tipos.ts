@@ -6,7 +6,18 @@ export const ESTADOS_OPERATIVOS: EstadoOperativo[] = ['Disponible', 'Asignado', 
 
 export const SITUACIONES_ADMINISTRATIVAS: SituacionAdministrativa[] = ['Activo', 'Baja', 'Extraviado'];
 
-export const TIPOS_ACTIVO_SUGERIDOS = ['Laptop', 'Computadora de escritorio', 'Impresora', 'Switch', 'UPS', 'Monitor'];
+export const TIPOS_ACTIVO_SUGERIDOS = [
+  'Laptop',
+  'Computadora de escritorio',
+  'Impresora',
+  'Switch',
+  'UPS',
+  'Monitor',
+  'Equipo de red',
+  'Newlands',
+  'Componentes',
+  'Teléfono IP',
+];
 
 /** Los nombres deben coincidir con la respuesta que entregará el backend. */
 export interface Activo {
@@ -19,14 +30,14 @@ export interface Activo {
   numeroActivoInstitucional: string | null;
   area: string;
   ubicacion: string;
-  usuarioResponsable: string;
-  fechaAdquisicion: string;
-  proveedor: string;
-  costo: number;
-  garantia: string;
+  usuarioResponsable: string | null;
+  fechaAdquisicion: string | null;
+  proveedor: string | null;
+  costo: number | null;
+  garantia: string | null;
   estadoOperativo: EstadoOperativo;
   situacionAdministrativa: SituacionAdministrativa;
-  observaciones: string;
+  observaciones: string | null;
   fechaCreacion: string;
   fechaActualizacion: string;
 }

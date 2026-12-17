@@ -17,8 +17,8 @@ export default function RegistrarActivo() {
     try {
       const nuevo = await registrarActivo(datos);
       navegar('/inventario', { state: { registrado: nuevo.numeroInventario } });
-    } catch {
-      setError('No se pudo registrar el activo. Intenta de nuevo.');
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'No se pudo registrar el activo. Intenta de nuevo.');
       setGuardando(false);
     }
   }

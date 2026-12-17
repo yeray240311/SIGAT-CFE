@@ -40,14 +40,14 @@ export default function InventarioActivos() {
       if (filtros.situacionAdministrativa && a.situacionAdministrativa !== filtros.situacionAdministrativa) return false;
       if (filtros.ubicacion && a.ubicacion !== filtros.ubicacion) return false;
       if (!q) return true;
-      return normalizar([a.numeroInventario, a.numeroSerie, a.numeroActivoInstitucional ?? '', a.tipoActivo, a.marca, a.modelo, a.area, a.ubicacion, a.usuarioResponsable].join(' ')).includes(q);
+      return normalizar([a.numeroInventario, a.numeroSerie, a.numeroActivoInstitucional ?? '', a.tipoActivo, a.marca, a.modelo, a.area, a.ubicacion, a.usuarioResponsable ?? ''].join(' ')).includes(q);
     });
   }, [activos, filtros]);
 
   const contar = (f: (a: Activo) => boolean) => activos.filter(f).length;
 
   function manejarAccion(accion: AccionActivo, activo: Activo) {
-    setAviso(`La acción «${accion}» para ${activo.numeroInventario} estará disponible cuando se conecte el backend.`);
+    setAviso(`La acción «${accion}» para ${activo.numeroInventario} todavía no está disponible.`);
   }
 
   const caja = 'rounded-xl border border-slate-200 bg-white shadow-sm';

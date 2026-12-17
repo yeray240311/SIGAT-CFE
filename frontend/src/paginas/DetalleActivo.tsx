@@ -6,8 +6,14 @@ import type { Activo, EstadoCarga, MovimientoActivo, ServicioActivo } from '../m
 import { EstadoOperativoBadge, SituacionBadge } from '../modulos/inventario/componentes/EstadoActivo';
 import { Cargando, ErrorAlCargar, SinRegistros } from '../componentes/EstadosVisuales';
 
-const fecha = (iso: string) => (iso ? new Date(iso.length === 10 ? `${iso}T12:00:00` : iso).toLocaleDateString('es-MX', { day: '2-digit', month: 'long', year: 'numeric' }) : '—');
-const moneda = (n: number) => n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' });
+const formatoFecha: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'long', year: 'numeric' };
+/** soloDia: la fecha se guarda a medianoche UTC; se toma el día tal cual para evitar el desfase de zona horaria. */
+const fecha = (iso: string | null, soloDia = false) => {
+  if (!iso) return '—';
+  const f = soloDia ? new Date(`${iso.slice(0, 10)}T12:00:00`) : new Date(iso);
+  return f.toLocaleDateString('es-MX', formatoFecha);
+};
+const moneda = (n: number | null) => (n === null ? '—' : n.toLocaleString('es-MX', { style: 'currency', currency: 'MXN' }));
 
 function Tarjeta({ titulo, children }: { titulo: string; children: ReactNode }) {
   return (
@@ -71,10 +77,10 @@ export default function DetalleActivo() {
               <Datos items={[['Número de inventario', activo.numeroInventario], ['Número de serie', <span className="font-mono">{activo.numeroSerie}</span>], ['Tipo de activo', activo.tipoActivo], ['Marca', activo.marca], ['Modelo', activo.modelo], ['Activo institucional', activo.numeroActivoInstitucional ?? 'No asignado']]} />
             </Tarjeta>
             <Tarjeta titulo="Datos administrativos">
-              <Datos items={[['Fecha de adquisición', fecha(activo.fechaAdquisicion)], ['Proveedor', activo.proveedor], ['Costo', moneda(activo.costo)], ['Garantía', activo.garantia], ['Fecha de registro', fecha(activo.fechaCreacion)], ['Última actualización', fecha(activo.fechaActualizacion)]]} />
+              <Datos items={[['Fecha de adquisición', fecha(activo.fechaAdquisicion, true)], ['Proveedor', activo.proveedor], ['Costo', moneda(activo.costo)], ['Garantía', activo.garantia], ['Fecha de registro', fecha(activo.fechaCreacion)], ['Última actualización', fecha(activo.fechaActualizacion)]]} />
             </Tarjeta>
             <Tarjeta titulo="Responsable">
-              <Datos items={[['Usuario responsable', activo.usuarioResponsable], ['Área', activo.area]]} />
+              <Datos items={[['Usuario responsable', activo.usuarioResponsable ?? 'Sin asignar'], ['Área', activo.area]]} />
             </Tarjeta>
             <Tarjeta titulo="Ubicación y estado">
               <Datos items={[['Ubicación', activo.ubicacion], ['Estado operativo', <EstadoOperativoBadge valor={activo.estadoOperativo} />], ['Situación administrativa', <SituacionBadge valor={activo.situacionAdministrativa} />]]} />

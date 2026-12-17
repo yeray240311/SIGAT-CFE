@@ -14,7 +14,7 @@ export const navegacion = [
 export default function BarraNavegacion() {
   return (
     <div className="min-h-screen bg-slate-100 text-slate-900">
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col bg-[#003b5c] text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-10 hidden w-64 flex-col bg-[#003b5c] text-white lg:flex print:hidden">
         <div className="flex h-20 items-center gap-3 border-b border-white/10 px-6">
           <div className="grid size-10 place-items-center rounded-lg bg-white/10">
             <ShieldCheck size={22} />
@@ -44,8 +44,8 @@ export default function BarraNavegacion() {
         <div className="border-t border-white/10 p-5 text-xs text-slate-300">Oficina de TIC · Primera versión</div>
       </aside>
 
-      <main className="lg:pl-64">
-        <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-6 lg:px-10">
+      <main className="lg:pl-64 print:pl-0">
+        <header className="flex h-20 items-center justify-between border-b border-slate-200 bg-white px-6 lg:px-10 print:hidden">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-sky-700">SIGAT</p>
             <p className="text-sm text-slate-500">Sistema de Gestión de Activos Tecnológicos</p>

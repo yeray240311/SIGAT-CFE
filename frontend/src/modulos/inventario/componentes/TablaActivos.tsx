@@ -19,7 +19,7 @@ export default function TablaActivos({ activos, onAccion }: Props) {
     { encabezado: 'Tipo de activo', render: (a) => a.tipoActivo },
     { encabezado: 'Marca y modelo', render: (a) => `${a.marca} ${a.modelo}` },
     { encabezado: 'Número de serie', render: (a) => <span className="font-mono text-xs">{a.numeroSerie}</span> },
-    { encabezado: 'Responsable', render: (a) => a.usuarioResponsable },
+    { encabezado: 'Responsable', render: (a) => a.usuarioResponsable ?? 'Sin asignar' },
     { encabezado: 'Ubicación', render: (a) => a.ubicacion },
     { encabezado: 'Estado operativo', render: (a) => <EstadoOperativoBadge valor={a.estadoOperativo} /> },
     { encabezado: 'Situación administrativa', render: (a) => <SituacionBadge valor={a.situacionAdministrativa} /> },
