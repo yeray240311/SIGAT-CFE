@@ -33,3 +33,24 @@ model Activo {
 
   @@map("activos")
 }
+
+// Modelo de documentos asociados al inventario
+model Documento {
+  id                    Int      @id @default(autoincrement())
+  nombre                String
+  tipo                  String
+  activoNumeroInventario String   @map("activo_numero_inventario")
+  servicioFolio         String?  @map("servicio_folio")
+  fechaCarga            DateTime @default(now()) @map("fecha_carga")
+  usuario               String
+
+  nombreArchivo         String?  @map("nombre_archivo")
+  rutaArchivo           String?  @map("ruta_archivo")
+  tipoMime              String?  @map("tipo_mime")
+  tamanoBytes           Int?     @map("tamano_bytes")
+
+  fechaActualizacion    DateTime @updatedAt @map("fecha_actualizacion")
+
+  @@index([activoNumeroInventario])
+  @@map("documentos")
+}
