@@ -7,7 +7,7 @@ const URL_API = 'http://localhost:3000/api';
  * Mientras el backend termina se usan los datos de demostración.
  * Para conectar la API real, cambiar a `false`.
  */
-const USAR_DEMOSTRACION = true;
+const USAR_DEMOSTRACION = false;
 
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -61,6 +61,48 @@ export async function registrarActivo(datos: NuevoActivo): Promise<Activo> {
     body: JSON.stringify(datos),
   });
   if (!respuesta.ok) throw new Error('No se pudo registrar el activo');
+  return respuesta.json();
+}
+
+export async function actualizarActivo(
+  id: number,
+  datos: NuevoActivo,
+): Promise<Activo> {
+  if (USAR_DEMOSTRACION) {
+    await esperar(600);
+
+    const indice = registros.findIndex((activo) => activo.id === id);
+
+    if (indice === -1) {
+      throw new Error('No se encontró el activo');
+    }
+
+    const fechaActualizacion = new Date().toISOString();
+
+    const activoActualizado: Activo = {
+      ...registros[indice],
+      ...datos,
+      id,
+      fechaActualizacion,
+    };
+
+    registros[indice] = activoActualizado;
+
+    return activoActualizado;
+  }
+
+  const respuesta = await fetch(`${URL_API}/activos/${id}`, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(datos),
+  });
+
+  if (!respuesta.ok) {
+    throw new Error('No se pudo actualizar el activo');
+  }
+
   return respuesta.json();
 }
 
