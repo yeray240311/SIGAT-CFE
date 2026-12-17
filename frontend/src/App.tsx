@@ -1,4 +1,6 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import InicioSesion from './paginas/InicioSesion';
+import { obtenerSesion } from './modulos/autenticacion/serviciosAutenticacion';
 import BarraNavegacion, { navegacion } from './componentes/BarraNavegacion';
 import PanelPrincipal from './paginas/PanelPrincipal';
 import InventarioActivos from './paginas/InventarioActivos';
@@ -11,12 +13,21 @@ import Documentos from './paginas/Documentos';
 import CargarDocumento from './paginas/CargarDocumento';
 import Reportes from './paginas/Reportes';
 import Usuarios from './paginas/Usuarios';
+import Configuracion from './paginas/Configuracion';
 import ModuloPendiente from './paginas/ModuloPendiente';
+
+/** Redirige al inicio de sesión cuando no hay sesión activa. */
+function RutaProtegida() {
+  const ubicacion = useLocation();
+  if (!obtenerSesion()) return <Navigate to="/login" replace state={{ desde: ubicacion.pathname + ubicacion.search }} />;
+  return <BarraNavegacion />;
+}
 
 function Aplicacion() {
   return (
     <Routes>
-      <Route element={<BarraNavegacion />}>
+      <Route path="/login" element={<InicioSesion />} />
+      <Route element={<RutaProtegida />}>
         <Route path="/" element={<PanelPrincipal />} />
 
         <Route path="/inventario" element={<InventarioActivos />} />
@@ -34,9 +45,10 @@ function Aplicacion() {
 
         <Route path="/reportes" element={<Reportes />} />
         <Route path="/usuarios" element={<Usuarios />} />
+        <Route path="/configuracion" element={<Configuracion />} />
 
         {navegacion
-          .filter(({ ruta }) => !['/', '/inventario', '/servicios', '/documentos', '/reportes', '/usuarios'].includes(ruta))
+          .filter(({ ruta }) => !['/', '/inventario', '/servicios', '/documentos', '/reportes', '/usuarios', '/configuracion'].includes(ruta))
           .map(({ etiqueta, ruta }) => (
             <Route key={ruta} path={ruta} element={<ModuloPendiente titulo={etiqueta} />} />
           ))}
