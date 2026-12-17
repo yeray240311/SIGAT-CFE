@@ -8,6 +8,10 @@ import EditarActivo from './paginas/EditarActivo';
 import ServiciosTecnicos from './paginas/ServiciosTecnicos';
 import RegistrarServicio from './paginas/RegistrarServicio';
 import DetalleServicio from './paginas/DetalleServicio';
+import Documentos from './paginas/Documentos';
+import CargarDocumento from './paginas/CargarDocumento';
+import Reportes from './paginas/Reportes';
+import Usuarios from './paginas/Usuarios';
 import ModuloPendiente from './paginas/ModuloPendiente';
 
 function Aplicacion() {
@@ -39,10 +43,24 @@ function Aplicacion() {
           element={<DetalleServicio />}
         />
 
+        {/* Documentos */}
+        <Route path="/documentos" element={<Documentos />} />
+        <Route path="/documentos/nuevo" element={<CargarDocumento />} />
+
+        <Route path="/reportes" element={<Reportes />} />
+        <Route path="/usuarios" element={<Usuarios />} />
+
         {navegacion
           .filter(
             ({ ruta }) =>
-              !['/', '/inventario', '/servicios'].includes(ruta),
+              ![
+                '/',
+                '/inventario',
+                '/servicios',
+                '/documentos',
+                '/reportes',
+                '/usuarios',
+              ].includes(ruta),
           )
           .map(({ etiqueta, ruta }) => (
             <Route

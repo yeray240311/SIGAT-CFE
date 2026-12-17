@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { ErrorValidacion } from '../../../componentes/EstadosVisuales';
+import { UBICACIONES } from '../ubicaciones';
 import {
   ESTADOS_OPERATIVOS,
   SITUACIONES_ADMINISTRATIVAS,
@@ -129,7 +130,9 @@ export default function FormularioActivo({
   const texto = (campo: keyof Valores) => ({
     value: valores[campo],
 
-    onChange: (evento: { target: { value: string } }) => {
+    onChange: (evento: {
+      target: { value: string };
+    }) => {
       setValores((actual) => ({
         ...actual,
         [campo]: evento.target.value,
@@ -226,29 +229,41 @@ export default function FormularioActivo({
     }
 
     onGuardar({
-      numeroInventario: valores.numeroInventario.trim().toUpperCase(),
+      numeroInventario: valores.numeroInventario
+        .trim()
+        .toUpperCase(),
+
       numeroSerie: valores.numeroSerie.trim(),
       tipoActivo: valores.tipoActivo.trim(),
       marca: valores.marca.trim(),
       modelo: valores.modelo.trim(),
+
       numeroActivoInstitucional:
         valores.numeroActivoInstitucional.trim() || null,
+
       area: valores.area.trim(),
       ubicacion: valores.ubicacion.trim(),
+
       usuarioResponsable:
         valores.usuarioResponsable.trim() || null,
+
       fechaAdquisicion: null,
       proveedor: null,
       costo: null,
       garantia: null,
+
       estadoOperativo: valores.estadoOperativo,
+
       situacionAdministrativa:
         valores.situacionAdministrativa,
-      observaciones: valores.observaciones.trim() || null,
+
+      observaciones:
+        valores.observaciones.trim() || null,
     });
   }
 
-  const cantidadErrores = Object.values(errores).filter(Boolean).length;
+  const cantidadErrores =
+    Object.values(errores).filter(Boolean).length;
 
   return (
     <form
@@ -331,10 +346,17 @@ export default function FormularioActivo({
           etiqueta="Ubicación *"
           error={errores.ubicacion}
         >
-          <input
-            {...texto('ubicacion')}
-            placeholder="Edificio principal"
-          />
+          <select {...texto('ubicacion')}>
+            <option value="">
+              Selecciona una ubicación
+            </option>
+
+            {UBICACIONES.map((ubicacion) => (
+              <option key={ubicacion}>
+                {ubicacion}
+              </option>
+            ))}
+          </select>
         </Campo>
 
         <Campo
