@@ -59,6 +59,17 @@ export default function FormularioDocumento({ guardando, onGuardar, onCancelar }
   }, []);
 
   const serviciosDelActivo = useMemo(() => servicios.filter((s) => s.activoNumeroInventario === v.activo), [servicios, v.activo]);
+  const otrosServicios = useMemo(() => servicios.filter((s) => s.activoNumeroInventario !== v.activo), [servicios, v.activo]);
+
+  /** Al elegir un servicio, si pertenece a un activo de la lista y aún no hay activo, lo selecciona. */
+  function elegirServicio(folio: string) {
+    const servicio = servicios.find((s) => s.folio === folio);
+    const activo = servicio && activos.find((a) => a.numeroInventario === servicio.activoNumeroInventario);
+    setV((x) => ({ ...x, servicio: folio, activo: x.activo || (activo ? activo.numeroInventario : x.activo) }));
+    if (activo) limpiar('activo');
+  }
+
+  const opcion = (s: ServicioTecnico) => <option key={s.id} value={s.folio}>{s.folio} · {s.tipoServicio} · {s.activoNumeroInventario}</option>;
 
   const limpiar = (campo: keyof Valores) => setErrores((x) => ({ ...x, [campo]: undefined }));
 
@@ -118,10 +129,13 @@ export default function FormularioDocumento({ guardando, onGuardar, onCancelar }
               {activos.map((a) => <option key={a.id} value={a.numeroInventario}>{a.numeroInventario} · {a.tipoActivo} {a.marca} {a.modelo}</option>)}
             </select>
           </Campo>
-          <Campo etiqueta="Servicio relacionado" ayuda={v.activo && serviciosDelActivo.length === 0 ? 'Este activo no tiene servicios registrados.' : 'Opcional.'}>
-            <select value={v.servicio} disabled={!v.activo || serviciosDelActivo.length === 0} onChange={(e) => setV((x) => ({ ...x, servicio: e.target.value }))} className={claseControl()}>
-              <option value="">Sin servicio</option>
-              {serviciosDelActivo.map((s) => <option key={s.id} value={s.folio}>{s.folio} · {s.tipoServicio}</option>)}
+          <Campo etiqueta="Servicio relacionado" ayuda={v.activo && serviciosDelActivo.length === 0 ? 'Este activo no tiene servicios registrados; puedes elegir otro de la lista.' : 'Opcional.'}>
+            <select value={v.servicio} disabled={cargando} onChange={(e) => elegirServicio(e.target.value)} className={claseControl()}>
+              <option value="">{cargando ? 'Cargando servicios…' : 'Sin servicio'}</option>
+              {serviciosDelActivo.length > 0 && <optgroup label="Servicios de este activo">{serviciosDelActivo.map(opcion)}</optgroup>}
+              {otrosServicios.length > 0 && (
+                v.activo ? <optgroup label="Otros servicios">{otrosServicios.map(opcion)}</optgroup> : otrosServicios.map(opcion)
+              )}
             </select>
           </Campo>
         </div>
